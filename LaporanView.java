@@ -1,0 +1,181 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ */
+package view;
+
+/**
+ *
+ * @author HYPE
+ */
+
+import controller.MemberController;
+import controller.PembayaranController;
+import model.Member;
+import model.Pembayaran;
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import java.util.List;
+public class LaporanView extends javax.swing.JFrame {
+    private JTable tableMember, tablePembayaran;
+    private DefaultTableModel modelMember, modelPembayaran;
+    private MemberController memberController;
+    private PembayaranController pembayaranController;
+    private JLabel lblTotalMember, lblTotalPembayaran;
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LaporanView.class.getName());
+
+    /**
+     * Creates new form LaporanView
+     */
+    public LaporanView() {
+        memberController = new MemberController();
+        pembayaranController = new PembayaranController();
+        
+        setTitle("GymFit - Laporan");
+        setSize(900, 600);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        setLocationRelativeTo(null);
+        setLayout(null);
+        
+        JLabel lblTitle = new JLabel("📊 LAPORAN GYMFIT");
+        lblTitle.setFont(new java.awt.Font("Tahoma", 1, 18));
+        lblTitle.setBounds(350, 10, 200, 30);
+        add(lblTitle);
+        
+        // ========== TOTAL ==========
+        lblTotalMember = new JLabel("Total Member: 0");
+        lblTotalMember.setBounds(30, 50, 200, 25);
+        add(lblTotalMember);
+        
+        lblTotalPembayaran = new JLabel("Total Pendapatan: Rp 0");
+        lblTotalPembayaran.setBounds(250, 50, 250, 25);
+        add(lblTotalPembayaran);
+        
+        // ========== TABEL MEMBER ==========
+        JLabel lblMemberTitle = new JLabel("📋 Data Member");
+        lblMemberTitle.setBounds(30, 80, 150, 25);
+        add(lblMemberTitle);
+        
+        modelMember = new DefaultTableModel();
+        modelMember.setColumnIdentifiers(new String[]{"ID", "Nama", "NIK", "No HP", "Paket", "Status"});
+        tableMember = new JTable(modelMember);
+        JScrollPane scrollMember = new JScrollPane(tableMember);
+        scrollMember.setBounds(30, 110, 400, 200);
+        add(scrollMember);
+        
+        // ========== TABEL PEMBAYARAN ==========
+        JLabel lblPembayaranTitle = new JLabel("💰 Data Pembayaran");
+        lblPembayaranTitle.setBounds(460, 80, 200, 25);
+        add(lblPembayaranTitle);
+        
+        modelPembayaran = new DefaultTableModel();
+        modelPembayaran.setColumnIdentifiers(new String[]{"ID", "Member", "Paket", "Tanggal", "Jumlah"});
+        tablePembayaran = new JTable(modelPembayaran);
+        JScrollPane scrollPembayaran = new JScrollPane(tablePembayaran);
+        scrollPembayaran.setBounds(460, 110, 400, 200);
+        add(scrollPembayaran);
+        
+        // ========== TOMBOL ==========
+        JButton btnRefresh = new JButton("🔄 Refresh");
+        btnRefresh.setBounds(350, 340, 120, 30);
+        add(btnRefresh);
+        
+        JButton btnKembali = new JButton("⬅ Kembali");
+        btnKembali.setBounds(500, 340, 120, 30);
+        add(btnKembali);
+        
+        // ACTION
+        btnRefresh.addActionListener(e -> loadData());
+        btnKembali.addActionListener(e -> dispose());
+        
+        loadData();
+    }
+    
+    private void loadData() {
+        // MEMBER
+        modelMember.setRowCount(0);
+        List<Member> memberList = memberController.getAll();
+        int totalMember = 0;
+        for (Member m : memberList) {
+            modelMember.addRow(new Object[]{
+                m.getIdMember(),
+                m.getNama(),
+                m.getNik(),
+                m.getNoHp(),
+                m.getPaket().getNamaPaket(),
+                m.getStatus()
+            });
+            totalMember++;
+        }
+        lblTotalMember.setText("Total Member: " + totalMember);
+        
+         // PEMBAYARAN
+        modelPembayaran.setRowCount(0);
+        List<Pembayaran> pembayaranList = pembayaranController.getAll();
+        double totalPendapatan = 0;
+        for (Pembayaran p : pembayaranList) {
+            modelPembayaran.addRow(new Object[]{
+                p.getIdPembayaran(),
+                p.getMember().getNama(),
+                p.getPaket().getNamaPaket(),
+                p.getTanggalBayar(),
+                p.getJumlahBayar()
+            });
+            totalPendapatan += p.getJumlahBayar();
+        }
+        lblTotalPembayaran.setText("Total Pendapatan: Rp " + totalPendapatan);
+    }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 400, Short.MAX_VALUE)
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 300, Short.MAX_VALUE)
+        );
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+            logger.log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(() -> new LaporanView().setVisible(true));
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    // End of variables declaration//GEN-END:variables
+}
